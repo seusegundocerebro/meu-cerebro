@@ -32,6 +32,23 @@ const NOMES = {
   fantasma: "Ainda sem nota",
 };
 const grupo = (n) => (CORES[n.especie] ? n.especie : "nota");
+// Cada frente (pacote ou assunto) ganha uma cor própria: o mapa fica colorido por pacote.
+const PALETA = [
+  "#ff4f9a", "#00e5ff", "#ffb020", "#b48cff", "#39ff88", "#ff7a45",
+  "#4f8cff", "#ffe14a", "#2ee6c5", "#ff5ad1", "#9be15d", "#ff9a76",
+];
+const corFrente = new Map();
+window.__corFrente = corFrente;
+function montaCoresFrentes(frentes) {
+  const nomes = (frentes || []).map((f) => f.nome).sort((a, b) => a.localeCompare(b));
+  for (const nome of nomes)
+    if (!corFrente.has(nome)) corFrente.set(nome, PALETA[corFrente.size % PALETA.length]);
+}
+function corBase(n) {
+  if (n.especie !== "faisca" && n.frentes?.length && corFrente.has(n.frentes[0]))
+    return corFrente.get(n.frentes[0]);
+  return CORES[grupo(n)];
+}
 const norm = (s) =>
   String(s || "")
     .normalize("NFD")
@@ -178,8 +195,10 @@ function corNo(n) {
   if (n.aviso) return "#ff5a72";
   if (n.status === "feito") return "#79ffad";
   if (n.especie === "fantasma") return CORES.fantasma;
-  const base = CORES[grupo(n)];
-  const k = Math.min(0.48, Math.max(0, n.grau - 1) * 0.045);
+  const base = corBase(n);
+  // nota de pacote clareia menos com o grau, pra cor do pacote não virar branco
+  const teto = n.frentes?.length && corFrente.has(n.frentes[0]) ? 0.18 : 0.48;
+  const k = Math.min(teto, Math.max(0, n.grau - 1) * 0.045);
   if (!k) return base;
   const rgb = base
     .slice(1)
@@ -259,7 +278,7 @@ function ajustaRotulo(n) {
   if (!r) return;
   r.element.textContent =
     n.titulo.length > 38 ? n.titulo.slice(0, 36) + "…" : n.titulo;
-  r.element.style.setProperty("--cor", CORES[n.especie] || CORES.nota);
+  r.element.style.setProperty("--cor", corBase(n));
   r.element.classList.toggle("foco", n.id === foco);
   r.element.classList.toggle("nova", brilhando(n.id));
   r.element.classList.toggle("apagado", apagado(n));
@@ -361,6 +380,7 @@ function montaVizinhos() {
 async function carrega(atualizando) {
   const g = await api("/api/grafo");
   versaoAtual = g.versao;
+  montaCoresFrentes(g.topicos?.frentes);
   const antigos = nos;
   const novosIds = new Set(g.nos.map((n) => n.id));
   for (const [id, n] of antigos)

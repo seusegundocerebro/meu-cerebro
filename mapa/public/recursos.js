@@ -109,6 +109,12 @@ export function instalarRecursos(h) {
         b.className = "lat-item";
         b.dataset.nome = x.nome;
         b.textContent = (x.rotulo || x.nome) + " · " + x.n;
+        const cor = grupo === "frentes" && window.__corFrente?.get(x.nome);
+        if (cor) {
+          const bola = document.createElement("i");
+          bola.style.cssText = `display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:${cor};box-shadow:0 0 6px ${cor}`;
+          b.prepend(bola);
+        }
         b.classList.toggle("ativo", filtros[grupo].has(x.nome));
         b.setAttribute("aria-pressed", String(filtros[grupo].has(x.nome)));
         b.onclick = () => {
