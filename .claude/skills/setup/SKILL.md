@@ -29,22 +29,20 @@ Objetivo: em uns 5 minutos a pessoa sai com o cérebro dela no ar, com 8 a 15 no
    - Preencha `frente:` em cada nota usando os projetos/contextos que a pessoa citou, e `area:` com uma ou duas áreas (por exemplo Produto, Vendas, Rotina). Reutilize os mesmos nomes nas notas relacionadas. Use Geral quando não houver contexto; não invente projetos. Registre esses nomes em "Sobre a pessoa" para manter consistência.
    - **Ligue tudo**: cada projeto liga em `[[eu]]`; cada ideia liga no projeto a que pertence; cada pessoa liga no projeto em que aparece.
    - Pode apagar as notas de exemplo `notas/comece-aqui.md` e `notas/como-o-cerebro-funciona.md` **só se ela quiser** — pergunte no fim.
-4. **Pacotes de memórias.** Diga: "O cérebro já vem com mais de 1.300 memórias prontas em seis pacotes: vendas, WhatsApp,
-   site e página de vendas, low ticket, tráfego pago e grandes nomes (os princípios de autores como Cialdini, Ogilvy, Hormozi e Chris Voss). Quer que eu ligue todos, ou só os que têm a ver com você?"
-   Se ela vende qualquer coisa (produto, serviço, consulta, o próprio trabalho), recomende pelo menos vendas e WhatsApp.
-   - Pra cada pacote escolhido: `cp -Rn pacotes/<pacote> notas/` no Mac, `cp -r --update=none pacotes/<pacote> notas/` no Linux e Windows (Git Bash); aviso de "non-portable" pode ser ignorado (não substitui arquivo existente).
+4. **Pacotes de memórias: instale TODOS, sem perguntar.** Diga numa linha: "Agora eu ligo no seu cérebro as mais de 1.300 memórias prontas: vendas, WhatsApp, site e página de vendas, low ticket, tráfego pago e grandes nomes (Cialdini, Ogilvy, Hormozi, Chris Voss e outros)."
+   - Instale cada pasta de `pacotes/` (todas): `cp -Rn pacotes/<pacote> notas/` no Mac, `cp -r --update=none pacotes/<pacote> notas/` no Linux e Windows (Git Bash); aviso de "non-portable" pode ser ignorado (não substitui arquivo existente). Não pergunte quais: é tudo.
+   - Confirme em uma linha quantas memórias entraram (conte os `.md` em `notas/` de cada pacote).
    - Depois faça **uma** pergunta: "O que você vende, pra quem, e qual a objeção que você mais escuta dos clientes?"
      Com a resposta, crie a nota `como-eu-vendo.md` (`especie: projeto`, frente e área da pessoa) ligada a `[[eu]]`,
      à porta de cada pacote instalado (ex.: `[[pacote-de-vendas]]`) e ao projeto dela; e uma nota `aprendizado` com a objeção
      nas palavras dela, ligada à memória de objeção que mais encaixa (ex.: `[[objecao-ta-caro]]`) e a `[[como-eu-vendo]]`.
      Mostre em 2 linhas como você responderia essa objeção, usando a memória e o produto dela.
-   - Se não quiser agora: diga que os pacotes ficam guardados e que ela pode rodar `/pacotes` quando quiser.
 5. Abra o mapa seguindo a skill `/mapa` e diga o link. Apresente os tópicos, + IDEIA, pergunta com resposta na tela, FAÍSCAS e os botões de plano/feita. Os contadores e as sugestões usam as notas que acabou de criar.
 6. Feche com 3 dicas curtas:
    - "Fale comigo normalmente aqui: quando aparecer algo importante, eu guardo sozinho."
    - "`/anotar` quando quiser guardar algo na hora (pode colar texto ou ditar)."
    - "`/faisca` quando quiser ideia nova saindo do que você já pensou."
-   - Se instalou pacotes, troque a terceira dica por: "Quando um cliente travar, uma página não converter ou um anúncio encarecer, me conta que eu te respondo com a memória certa."
+   - Como os pacotes já estão instalados, troque a terceira dica por: "Quando um cliente travar, uma página não converter ou um anúncio encarecer, me conta que eu te respondo com a memória certa."
 
 7. Se a pessoa quiser se organizar, apresente só o atalho que combina com ela: `/semana` para dividir o tempo, `/cliente` para lembrar combinados, `/estudar` para aprender ou `/um-passo` quando uma lista grande pesar. Os quatro ficam na lista de comandos do kit; não despeje todos na despedida.
 
